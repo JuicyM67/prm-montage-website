@@ -29,6 +29,10 @@ Avgränsade jobb som utförs av samma hantverkare som de större projekten:
 - [Laga läckande blandare](https://prmmontage.se/laga-lackande-blandare): Reparation av läckande och droppande blandare, inkl. duschblandare och termostatpatron.
 - [Byta toalettstol](https://prmmontage.se/byta-toalettstol): Byte och montering av toalettstol — golvstående och vägghängd, inkl. bortforsling.
 - [Byta handfat & kommod](https://prmmontage.se/byta-handfat-kommod): Montering och byte av handfat, tvättställ och kommod i badrum.
+- [Byta vattenlås](https://prmmontage.se/byta-vattenlas): Byte av vattenlås under handfat, diskho och tvättställ, vid läckage eller lukt.
+- [Byta badkar](https://prmmontage.se/byta-badkar): Byte och installation av badkar med avlopp och blandare (utan våtrumsarbeten).
+- [Byta diskho](https://prmmontage.se/byta-diskho): Montering och byte av diskho i befintlig bänk, med blandare, vattenlås och diskmaskinsanslutning.
+- [Montera bänkskiva](https://prmmontage.se/montera-bankskiva): Montering och byte av bänkskiva och köksbänk i befintligt kök.
 - [Montera duschvägg](https://prmmontage.se/montera-duschvagg): Montering av duschvägg, duschhörn och duschkabin, inkl. förborrning i kakel.
 - [Installera diskmaskin](https://prmmontage.se/installera-diskmaskin): Installation och byte av diskmaskin — vatten, avlopp och tätt underlägg.
 - [Installera tvättmaskin](https://prmmontage.se/installera-tvattmaskin): Installation av tvättmaskin — vatten, avlopp, el och injustering.

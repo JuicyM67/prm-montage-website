@@ -26,12 +26,14 @@ const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist
 
 // Grupper: sidor som är varianter av samma mall och därför riskerar att likna varandra.
 // `enforce: false` = bara rapport (för grupper som ännu inte är rättade).
+// `onlyFor` = bara dessa sidor kan få bygget att fallera; övriga i gruppen räknas med som jämförelse men rapporteras bara.
 const GROUPS = [
   { name: 'byta blandare × område', test: (s) => /^byta-blandare-.+/.test(s), enforce: true },
   { name: 'handyman × område', test: (s) => /^handyman-(?!stockholm$).+/.test(s), enforce: true },
   { name: 'byta lås × område', test: (s) => /^byta-las-(?!cylinder$).+/.test(s), enforce: true },
   { name: 'köksmontering × ort', test: (s) => /^koksmontering-.+/.test(s), enforce: true },
   { name: 'IKEA-köksmontering × ort', test: (s) => /^ikea-koksmontering-.+/.test(s), enforce: true },
+  { name: 'VVS småjobb (fristående sidor)', test: (s) => ['byta-vattenlas', 'byta-badkar', 'byta-diskho', 'montera-bankskiva', 'byta-blandare', 'byta-handfat-kommod', 'laga-lackande-blandare', 'installera-diskmaskin', 'byta-toalettstol', 'byta-varmvattenberedare'].includes(s), enforce: true, onlyFor: ['byta-vattenlas', 'byta-badkar', 'byta-diskho', 'montera-bankskiva', 'byta-blandare'] },
 ];
 
 const decode = (s) =>
@@ -96,9 +98,9 @@ for (const g of GROUPS) {
     let dup = 0;
     for (const s of uniq) if (df.get(s) > 1) dup++;
     const pct = uniq.size ? (dup / uniq.size) * 100 : 0;
-    worst = Math.max(worst, pct);
+    if (!g.onlyFor || g.onlyFor.includes(d.slug)) worst = Math.max(worst, pct);
     const over = pct > MAX;
-    console.log(`  ${over ? '✗' : '✓'} ${d.slug.padEnd(40)} ${pct.toFixed(1).padStart(5)} %   (${d.words} ord)`);
+    console.log(`  ${over ? '✗' : '✓'} ${d.slug.padEnd(40)} ${pct.toFixed(1).padStart(5)} %   (${d.words} ord)${g.onlyFor && !g.onlyFor.includes(d.slug) ? '  (befintlig sida, endast rapport)' : ''}`);
     if (VERBOSE && over) {
       const shared = [...uniq].filter((s) => df.get(s) > 1).slice(0, 5);
       for (const s of shared) console.log(`        "${s}…"`);
