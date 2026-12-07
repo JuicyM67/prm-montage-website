@@ -27,12 +27,17 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "resend": "6.20.0",
-    "sanitize-html": "^2.18.2"
+    "sanitize-html": "2.18.2"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "cheerio": "1.1.2",
     "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "sanitize-html": {
+      "htmlparser2": "10.1.0"
+    }
   }
 }
