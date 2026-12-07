@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://prmmontage.se/sitemap.xml
+Sitemap: https://prmmontage.se/sitemap-montageladan.xml

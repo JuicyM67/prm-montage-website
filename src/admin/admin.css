@@ -469,3 +469,33 @@ textarea.adm-notes { min-height: 150px; line-height: 1.5; resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   .adm-sheet, .adm-sheet-overlay::before, .adm-thumb img { transition: none; }
 }
+
+/* ---------- Montagelådan ---------- */
+.adm-rowlink { padding: 0; border: 0; background: none; font-weight: 600; text-align: left; cursor: pointer; }
+.adm-editor-grid { display: grid; gap: 16px; align-items: start; }
+@media (min-width: 1100px) { .adm-editor-grid { grid-template-columns: minmax(0, 1fr) 340px; } }
+.adm-editor-grid > * { min-width: 0; }
+.adm-editor-actions { display: flex; flex-direction: column; gap: 8px; }
+.adm-counter { float: right; font-weight: 400; color: var(--adm-muted); font-size: 12px; }
+.adm-counter.is-over { color: var(--adm-danger); font-weight: 700; }
+.adm-toolbar { margin-bottom: 10px; }
+.adm-toolbar-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.adm-tool { padding: 6px 10px; border: 1px solid var(--adm-line); border-radius: 8px; background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+.adm-tool.is-active { background: var(--adm-accent-soft); border-color: var(--adm-accent); color: var(--adm-accent-dark); }
+.adm-linkbox { display: grid; gap: 8px; margin-top: 8px; padding: 12px; border-radius: 10px; background: #F3F8F4; }
+.adm-prose { line-height: 1.65; overflow-wrap: anywhere; }
+.adm-prose.ProseMirror { min-height: 340px; padding: 14px; border: 1px solid #CEDAD1; border-radius: 10px; }
+.adm-prose.ProseMirror:focus { outline: 2px solid var(--adm-accent); outline-offset: 1px; }
+.adm-prose h2 { font-size: 21px; margin: 22px 0 8px; }
+.adm-prose h3 { font-size: 17px; margin: 18px 0 6px; }
+.adm-prose p { margin: 0 0 10px; }
+.adm-prose li p { margin: 0 0 4px; }
+.adm-prose a { color: var(--adm-accent-dark); text-decoration: underline; }
+.adm-prose blockquote { margin: 12px 0; padding-left: 14px; border-left: 3px solid var(--adm-accent); }
+.adm-linkcounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 10px; text-align: center; }
+.adm-linkcounts dt { font-size: 12px; color: var(--adm-muted); }
+.adm-linkcounts dd { margin: 0; font-size: 20px; font-weight: 700; }
+.adm-warnline, .adm-okline { margin-top: 6px; padding: 7px 10px; border-radius: 8px; font-size: 13px; overflow-wrap: anywhere; }
+.adm-warnline { background: var(--adm-warn-soft); color: var(--adm-warn); }
+.adm-okline { background: var(--adm-accent-soft); color: var(--adm-accent-dark); }
+.adm-chiprow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }

@@ -44,6 +44,10 @@ export function describeActivity(a: { action: string; subject: string | null; us
     case 'report.sent': return `${a.meta?.kind === 'monthly' ? 'Månadsrapporten' : 'Veckorapporten'} skickades till ${subject}`;
     case 'report.test': return `${who} skickade rapporten till sig själv`;
     case 'user.report': return `${who} slog ${a.meta?.enabled ? 'på' : 'av'} ${a.meta?.report === 'monthly' ? 'månadsrapporten' : 'veckorapporten'} för ${subject}`;
+    case 'post.create': return `${who} skapade posten ${subject}`;
+    case 'post.update': return `${who} sparade posten ${subject}`;
+    case 'post.delete': return `${who} tog bort utkastet ${subject}`;
+    case 'site.deploy': return `Sajten byggdes om för ${subject}`;
     case 'user.removed': return `${who} tog bort ${subject}`;
     default: return `${who}: ${a.action}${subject ? ' – ' + subject : ''}`;
   }

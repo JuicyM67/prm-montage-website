@@ -114,3 +114,24 @@ create table if not exists report_prefs (
   weekly   boolean not null,
   monthly  boolean not null
 );
+
+-- Montagelådan: tipsartiklarna som skrivs och redigeras i admin. En post syns på sajten när status = 'klar'
+-- och publish_at har passerat; sidorna byggs statiskt, så deployed_at visar när ett bygge senast startades för posten.
+create table if not exists posts (
+  id           serial primary key,
+  slug         text not null unique,
+  title        text not null,
+  description  text not null default '',
+  body_html    text not null default '',
+  hero_image   text not null default '',
+  hero_alt     text not null default '',
+  services     text[] not null default '{}',
+  faqs         jsonb not null default '[]',
+  status       text not null default 'utkast' check (status in ('utkast', 'klar')),
+  publish_at   timestamptz,
+  deployed_at  timestamptz,
+  created_at   timestamptz not null default now(),
+  updated_at   timestamptz not null default now(),
+  updated_by   text
+);
+create index if not exists posts_live_idx on posts (status, publish_at);

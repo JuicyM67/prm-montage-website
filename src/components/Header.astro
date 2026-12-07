@@ -8,7 +8,7 @@ const { activeNav = null } = Astro.props;
   <header class="tpheader tp-header-height" id="header-sticky">
     <div class="container-fluid px-40">
       <div class="row align-items-center">
-        <div class="col-xl-2 col-lg-3 col-6"><div class="tplogo"><a href="/"><img src={asset('assets/img/logo/logo-compact.webp')} alt="PRM Montage" width="131" height="62" style="height:62px;width:auto;"></a></div></div>
+        <div class="col-xl-2 col-lg-3 col-6"><div class="tplogo"><a href="/"><img src={asset('/assets/img/logo/logo-compact.webp')} alt="PRM Montage" width="131" height="62" style="height:62px;width:auto;"></a></div></div>
         <div class="col-xl-7 col-lg-7 d-none d-lg-block">
           <div class="tp-main-menu main-menu d-flex justify-content-center">
             <nav class="tp-mobile-menu-active">
@@ -19,12 +19,13 @@ const { activeNav = null } = Astro.props;
                   <div class="nt-megamenu d-none d-lg-block">
                     <div class="nt-megamenu__inner">
                       <div class="nt-megamenu__cols"><div class="nt-megamenu__col"><span class="nt-megamenu__heading">Renovering &amp; Bygg</span><a href="/koksrenovering-stockholm"><i class="fas fa-utensils"></i><span>Köksrenovering Stockholm</span></a><a href="/bygg-renovering"><i class="fas fa-hammer"></i><span>Bygg &amp; renovering</span></a><a href="/vvs-badrum"><i class="fas fa-shower"></i><span>VVS &amp; Badrum</span></a></div><div class="nt-megamenu__col"><span class="nt-megamenu__heading">Installation &amp; Service</span><a href="/elektriker-stockholm"><i class="fas fa-bolt"></i><span>Elektriker Stockholm</span></a><a href="/altanbygge-i-stockholm"><i class="fas fa-sun"></i><span>Altanbygge i Stockholm</span></a><a href="/jour"><i class="fas fa-triangle-exclamation"></i><span>Jour och akut hjälp</span></a></div><div class="nt-megamenu__col"><span class="nt-megamenu__heading">Småjobb &amp; service</span><a href="/handyman-stockholm"><i class="fas fa-screwdriver-wrench"></i><span>Handyman Stockholm</span></a><a href="/mobelmontering-stockholm"><i class="fas fa-toolbox"></i><span>Möbelmontering</span></a><a href="/byta-las-cylinder"><i class="fas fa-shield-check"></i><span>Byta lås &amp; cylinder</span></a><a href="/byta-blandare"><i class="fas fa-shower"></i><span>Byta blandare</span></a><a href="/montera-dorr-dorrstangare"><i class="fas fa-house"></i><span>Dörr &amp; dörrstängare</span></a></div></div>
-                      <div class="nt-megamenu__promo" style="background-image:url('assets/img/projekt/badrum-05.webp')"><div class="nt-megamenu__promo-content"><span>Fast pris</span><p class="nt-megamenu__promo-title">Kostnadsfri offert inom kort</p><a href="/kontakt" class="nt-megamenu__promo-btn">Begär offert <i class="fa-sharp fa-regular fa-arrow-right"></i></a></div></div>
+                      <div class="nt-megamenu__promo" style="background-image:url('/assets/img/projekt/badrum-05.webp')"><div class="nt-megamenu__promo-content"><span>Fast pris</span><p class="nt-megamenu__promo-title">Kostnadsfri offert inom kort</p><a href="/kontakt" class="nt-megamenu__promo-btn">Begär offert <i class="fa-sharp fa-regular fa-arrow-right"></i></a></div></div>
                     </div>
                   </div>
                 </li>
                 <li class={activeNav === 'omraden' ? 'nt-simple-dropdown-wrap active' : 'nt-simple-dropdown-wrap'}><a href="/solna">Områden</a><ul class="nt-simple-dropdown"><li><a href="/solna">Solna</a></li><li><a href="/sundbyberg">Sundbyberg</a></li><li><a href="/upplands-vasby">Upplands Väsby</a></li><li><a href="/danderyd">Danderyd</a></li><li><a href="/bromma">Bromma</a></li><li><a href="/tacby">Täby</a></li><li><a href="/uppsala">Uppsala</a></li><li><a href="/lidingo">Lidingö</a></li><li><a href="/sodermalm">Södermalm</a></li></ul></li>
                 <li class={activeNav === 'projekt' ? 'active' : undefined}><a href="/projekt">Projekt</a></li>
+                <li class={Astro.url.pathname.startsWith('/montageladan') ? 'active' : undefined}><a href="/montageladan">Montagelådan</a></li>
                 <li class={activeNav === 'om-oss' ? 'active' : undefined}><a href="/om-oss">Om oss</a></li>
                 <li class={activeNav === 'kontakt' ? 'active' : undefined}><a href="/kontakt">Kontakt</a></li>
               </ul>

@@ -638,3 +638,48 @@ dialog.cv-rmodal::backdrop { background: rgba(10,30,26,.55); }
 .cv-prose .cv-checks, .cv-prose ol { width: 100%; max-width: 640px; margin-left: auto; margin-right: auto; }
 .cv-prose .cv-checks { margin-bottom: 24px; }
 .cv-prose > ul.cv-checks + p, .cv-prose > ol + p { margin-top: 28px; }
+
+/* ── Montagelådan ─────────────────────────────────────────────── */
+.ml-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.ml-card { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid rgba(12, 16, 13, .1); border-radius: 16px; color: inherit; text-align: left; transition: box-shadow .2s, transform .2s; }
+.ml-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(12, 16, 13, .1); color: inherit; }
+.ml-card img { width: 100%; height: auto !important; aspect-ratio: 16 / 9; object-fit: cover; }
+.ml-card__body { display: flex; flex-direction: column; gap: 8px; padding: 20px; }
+.ml-card__date { font-size: 13px; color: #6b716c; }
+.ml-card__title { margin: 0; font-size: 20px; line-height: 1.3; text-align: left; }
+.ml-card__text { font-size: 15px; line-height: 1.55; color: #4a504b; }
+.ml-tips__title { margin-bottom: 28px; text-align: center; font-size: 28px; }
+.ml-empty { text-align: center; margin: 0; }
+.ml-date { margin: 8px 0 0; font-size: 14px; opacity: .75; }
+.ml-service { display: flex; flex-direction: column; gap: 6px; margin: 36px 0; padding: 24px; border: 1px solid #009828; border-radius: 16px; text-align: center; color: inherit; }
+.ml-service:hover { color: inherit; background: rgba(0, 152, 40, .05); }
+.ml-service strong { font-size: 22px; }
+.ml-service__label { font-size: 14px; color: #6b716c; }
+.ml-service__cta { color: #009828; font-weight: 700; }
+
+.ml-prose { max-width: 720px; margin: 0 auto; color: var(--nt-gray); font-size: 1.07rem; line-height: 1.8; }
+.ml-prose p { margin: 0 0 18px; }
+.ml-prose h2 { margin: 52px 0 18px; text-align: center; font-size: clamp(1.35rem, 2.6vw, 1.65rem); line-height: 1.25; font-weight: 700; color: var(--nt-navy-dark); text-wrap: balance; }
+.ml-prose h3 { margin: 32px 0 12px; font-size: 1.18rem; font-weight: 700; color: var(--nt-navy-dark); }
+.ml-prose > p a, .ml-prose li a { color: var(--nt-orange-dark); text-decoration: underline; text-underline-offset: 3px; }
+.ml-prose ul:not([class]) { margin: 0 0 24px; padding-left: 22px; }
+.ml-prose ul:not([class]) li { list-style: disc; margin-bottom: 8px; }
+.ml-prose ul:not([class]) li::marker { color: var(--nt-orange); }
+.ml-prose ol { list-style: none; counter-reset: step; display: grid; gap: 14px; margin: 0 0 24px; padding: 0; }
+.ml-prose ol > li { list-style: none; counter-increment: step; position: relative; min-height: 30px; padding-left: 44px; }
+.ml-prose ol > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--nt-orange); color: #fff; font-weight: 700; font-size: .9rem; }
+.ml-prose blockquote { margin: 24px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--nt-orange); }
+.ml-prose .accordion-header { margin: 0; font-size: inherit; }
+.ml-prose .nt-accordion .accordion-item { margin-bottom: 12px; overflow: hidden; background: #fff; border: 1px solid var(--cv-border); border-radius: 14px; }
+.ml-prose .nt-accordion .accordion-button { padding: 18px 20px; font-weight: 600; color: var(--nt-navy-dark); }
+.ml-prose .nt-accordion .accordion-body { padding: 0 20px 20px; line-height: 1.7; }
+
+/* Sju menyval ska få plats på en rad även på smalare datorskärmar */
+@media (min-width: 992px) and (max-width: 1399px) {
+  .tp-main-menu > nav > ul > li { margin-left: 0 !important; margin-right: 0 !important; }
+  .tp-main-menu > nav > ul > li > a { padding-left: 8px !important; padding-right: 8px !important; font-size: 14px !important; white-space: nowrap; }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .tp-main-menu > nav > ul > li > a { padding-left: 4px !important; padding-right: 4px !important; font-size: 13px !important; }
+  .tp-main-menu > nav > ul > li.has-dropdown > a { padding-right: 12px !important; }
+}

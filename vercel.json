@@ -384,6 +384,13 @@
           "type": "schedule/v1beta"
         }
       ]
+    },
+    "api/jobs/publish-posts.mjs": {
+      "experimentalTriggers": [
+        {
+          "type": "schedule/v1beta"
+        }
+      ]
     }
   },
   "schedules": {
@@ -391,6 +398,11 @@
       "schedule": "0 8 * * 1",
       "timezone": "Europe/Stockholm",
       "function": "api/jobs/weekly-report"
+    },
+    "publish-posts": {
+      "schedule": "0 * * * *",
+      "timezone": "Europe/Stockholm",
+      "function": "api/jobs/publish-posts"
     }
   }
 }

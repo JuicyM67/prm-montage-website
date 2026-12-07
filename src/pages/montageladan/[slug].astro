@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCards from '../../components/PostCards.astro';
+import ReviewStrip from '../../components/ReviewStrip.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import SectionHeader from '../../components/landing/SectionHeader.astro';
+import { organization } from '../../data/organization';
+import { getPosts, svDate, type Post } from '../../lib/posts';
+// @ts-ignore – delad vanlig JS
+import { serviceLabel } from '../../../lib/service-pages.mjs';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => {
+    // Poster som delar tjänstesida visas först under "Läs också", därefter de senaste.
+    const shares = (p: Post) => p.services.some((s) => post.services.includes(s));
+    const others = posts.filter((p) => p.slug !== post.slug);
+    const related = [...others.filter(shares), ...others.filter((p) => !shares(p))].slice(0, 3);
+    return { params: { slug: post.slug }, props: { post, related } };
+  });
+}
+
+interface Props { post: Post; related: Post[] }
+const { post, related } = Astro.props;
+const url = `https://prmmontage.se/montageladan/${post.slug}`;
+const absolute = (src: string) => (src.startsWith('http') ? src : `https://prmmontage.se${src || '/assets/img/brand/og-default.jpg'}`);
+const stripTags = (s: string) => s.replace(/<[^>]+>/g, '');
+const main = post.services[0];
+const suffixed = `${post.title} | PRM Montage`;
+const seo = {
+  title: suffixed.length <= 60 ? suffixed : post.title,
+  description: post.description,
+  canonical: url,
+  ogDescription: post.description,
+  ogImage: absolute(post.heroImage),
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Hem', item: 'https://prmmontage.se/' },
+          { '@type': 'ListItem', position: 2, name: 'Montagelådan', item: 'https://prmmontage.se/montageladan' },
+          { '@type': 'ListItem', position: 3, name: post.title },
+        ],
+      },
+      {
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.description,
+        image: absolute(post.heroImage),
+        datePublished: post.published.toISOString(),
+        dateModified: post.updated.toISOString(),
+        author: organization,
+        publisher: organization,
+        mainEntityOfPage: url,
+      },
+      ...(post.faqs.length ? [{
+        '@type': 'FAQPage',
+        mainEntity: post.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: stripTags(f.a) } })),
+      }] : []),
+    ],
+  },
+};
+const offset = [...post.slug].reduce((a, c) => a + c.charCodeAt(0), 0) % 13;
+---
+<BaseLayout seo={seo}>
+  <section class="cv-pagehero">
+    <div class="cv-container">
+      <ul class="cv-crumbs"><li><a href="/">Hem</a></li><li><a href="/montageladan">Montagelådan</a></li></ul>
+      <h1>{post.title}</h1>
+      <p class="cv-pagehero__lead">{post.description}</p>
+      <p class="ml-date">Publicerad {svDate(post.published)}</p>
+    </div>
+  </section>
+
+  {post.heroImage && (
+    <div class="cv-pageshot-wrap"><div class="cv-container cv-pageshot"><img src={post.heroImage} width="1400" height="560" alt={post.heroAlt} fetchpriority="high"></div></div>
+  )}
+
+  <section class="cv-section">
+    <div class="cv-container cv-layout">
+      <article class="ml-prose">
+        <Fragment set:html={post.html} />
+
+        {main && (
+          <a class="ml-service" href={`/${main}`}>
+            <span class="ml-service__label">Vill du ha hjälp?</span>
+            <strong>{serviceLabel(main)}</strong>
+            <span class="ml-service__cta">Läs mer och begär offert <i class="fa-sharp fa-regular fa-arrow-right"></i></span>
+          </a>
+        )}
+
+        {post.faqs.length > 0 && (
+          <>
+            <h2 class="cv-block">Vanliga frågor</h2>
+            <div class="accordion nt-accordion" id="faqMl">
+              {post.faqs.map((f, i) => (
+                <div class="accordion-item">
+                  <h3 class="accordion-header"><button class={`accordion-button${i === 0 ? '' : ' collapsed'}`} type="button" data-bs-toggle="collapse" data-bs-target={`#faqMl${i + 1}`}>{f.q}</button></h3>
+                  <div id={`faqMl${i + 1}`} class={`accordion-collapse collapse${i === 0 ? ' show' : ''}`} data-bs-parent="#faqMl"><div class="accordion-body">{f.a}</div></div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </article>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="cv-section ml-tips">
+      <div class="cv-container">
+        <h2 class="ml-tips__title">Läs också</h2>
+        <PostCards posts={related} />
+      </div>
+    </section>
+  )}
+
+  <section class="cv-section cv-section--tint">
+    <div class="cv-container">
+      <SectionHeader pill="Omdömen" title="Det säger våra kunder" />
+      <ReviewStrip count={3} offset={offset} job />
+    </div>
+  </section>
+
+  <FinalCta heading="Vill du hellre att vi gör jobbet?" />
+</BaseLayout>

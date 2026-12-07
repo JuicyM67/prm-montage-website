@@ -1,0 +1,19 @@
+---
+import { svDate, type Post } from '../lib/posts';
+
+interface Props { posts: Post[]; level?: 'h2' | 'h3' }
+const { posts, level = 'h3' } = Astro.props;
+const Title = level;
+---
+<div class="ml-grid">
+  {posts.map((post) => (
+    <a class="ml-card" href={`/montageladan/${post.slug}`}>
+      {post.heroImage && <img src={post.heroImage} alt={post.heroAlt} width="640" height="360" loading="lazy">}
+      <span class="ml-card__body">
+        <span class="ml-card__date">{svDate(post.published)}</span>
+        <Title class="ml-card__title">{post.title}</Title>
+        <span class="ml-card__text">{post.description}</span>
+      </span>
+    </a>
+  ))}
+</div>

@@ -8,6 +8,8 @@ import BentoServices from '../components/landing/BentoServices.astro';
 import FeatureRow from '../components/landing/FeatureRow.astro';
 import TestimonialWall from '../components/landing/TestimonialWall.astro';
 import CtaBanner from '../components/landing/CtaBanner.astro';
+import PostCards from '../components/PostCards.astro';
+import { getPosts } from '../lib/posts';
 
 const faqs = [
   {
@@ -234,6 +236,7 @@ const seo = {
     ]
   }
 };
+const latestPosts = (await getPosts()).slice(0, 3);
 ---
 
 <BaseLayout seo={seo} activeNav="hem">
@@ -403,6 +406,15 @@ const seo = {
       </div>
     </div>
   </section>
+
+  {latestPosts.length > 0 && (
+    <section class="cv-section ml-tips">
+      <div class="cv-container">
+        <h2 class="ml-tips__title">Senaste från Montagelådan</h2>
+        <PostCards posts={latestPosts} />
+      </div>
+    </section>
+  )}
 
   <CtaBanner heading="Dags att få jobbet gjort?" />
 </BaseLayout>

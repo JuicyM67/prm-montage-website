@@ -1,4 +1,4 @@
-import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useState, type ComponentType, type ReactNode } from 'react';
 import {
   Widget5LinearIcon, Widget5BoldIcon,
   InboxLinearIcon, InboxBoldIcon,
@@ -8,6 +8,7 @@ import {
   HistoryLinearIcon, HistoryBoldIcon,
   BillListLinearIcon, BillListBoldIcon,
   StarLinearIcon, StarBoldIcon,
+  NotebookLinearIcon, NotebookBoldIcon,
   DoubleAltArrowLeftLinearIcon, DoubleAltArrowRightLinearIcon,
   Logout2LinearIcon, HamburgerMenuLinearIcon,
 } from '@solar-icons/react';
@@ -22,6 +23,8 @@ import Queries from './pages/Queries';
 import Visitors from './pages/Visitors';
 import Billing from './pages/Billing';
 import Reviews from './pages/Reviews';
+// Editorn är tung, så den laddas bara när man går till Montagelådan.
+const Posts = lazy(() => import('./pages/Posts'));
 
 export interface AdminUser {
   id: string;
@@ -30,7 +33,7 @@ export interface AdminUser {
   role?: string | null;
 }
 
-export type PageId = 'overview' | 'leads' | 'queries' | 'visitors' | 'users' | 'activity' | 'billing' | 'reviews';
+export type PageId = 'overview' | 'leads' | 'queries' | 'visitors' | 'users' | 'activity' | 'billing' | 'reviews' | 'posts';
 
 type IconProps = { size?: number };
 interface NavItem {
@@ -47,6 +50,7 @@ const nav: { group: string | null; items: NavItem[] }[] = [
   {
     group: 'Synlighet',
     items: [
+      { id: 'posts', href: '/admin/montageladan', label: 'Montagelådan', Icon: NotebookLinearIcon, ActiveIcon: NotebookBoldIcon },
       { id: 'queries', href: '/admin/sokord', label: 'Sökord & ranking', Icon: GraphUpLinearIcon, ActiveIcon: GraphUpBoldIcon },
       { id: 'visitors', href: '/admin/besokare', label: 'Besökare', Icon: EyeLinearIcon, ActiveIcon: EyeBoldIcon },
     ],
@@ -125,6 +129,7 @@ export default function Shell({ page }: { page: PageId }) {
     case 'activity': content = <Activity />; break;
     case 'billing': content = <Billing />; break;
     case 'reviews': content = <Reviews />; break;
+    case 'posts': content = <Suspense fallback={<div className="adm-skeleton" />}><Posts isAdmin={user.role === 'admin'} /></Suspense>; break;
   }
 
   return (

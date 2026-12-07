@@ -1,0 +1,16 @@
+---
+// "Tips från Montagelådan" på tjänstesidorna: visas bara där det finns publicerade poster kopplade till sidan.
+import { getPosts } from '../lib/posts';
+import PostCards from './PostCards.astro';
+
+const slug = Astro.url.pathname.replace(/^\/|\.html$|\/$/g, '');
+const matches = slug ? (await getPosts()).filter((p) => p.services.includes(slug)).slice(0, 3) : [];
+---
+{matches.length > 0 && (
+  <section class="cv-section ml-tips">
+    <div class="cv-container">
+      <h2 class="ml-tips__title">Tips från Montagelådan</h2>
+      <PostCards posts={matches} />
+    </div>
+  </section>
+)}

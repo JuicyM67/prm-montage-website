@@ -7,6 +7,7 @@ import Footer from '../components/Footer.astro';
 import MobileCtaBar from '../components/MobileCtaBar.astro';
 import HireModal from '../components/HireModal.astro';
 import ReviewsModal from '../components/ReviewsModal.astro';
+import PostTips from '../components/PostTips.astro';
 import type { Props as SeoProps } from '../components/Seo.astro';
 import '../styles/site.css';
 import { createHash } from 'node:crypto';
@@ -37,9 +38,9 @@ const asset = (path: string) => {
   <title>{seo.title}</title>
   <meta name="description" content={seo.description}>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/png" href={asset('assets/img/logo/favicon-192.png')}>
-  <link rel="shortcut icon" href={asset('assets/img/logo/favicon.ico')}>
-  <link rel="apple-touch-icon" href={asset('assets/img/logo/favicon-180.png')}>
+  <link rel="icon" type="image/png" href={asset('/assets/img/logo/favicon-192.png')}>
+  <link rel="shortcut icon" href={asset('/assets/img/logo/favicon.ico')}>
+  <link rel="apple-touch-icon" href={asset('/assets/img/logo/favicon-180.png')}>
   <slot name="head" />
 
   <link rel="preload" href="/assets/fonts/dm-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -54,6 +55,7 @@ const asset = (path: string) => {
 
   <slot />
 
+  <PostTips />
   <Footer />
 
   <MobileCtaBar />
@@ -63,22 +65,22 @@ const asset = (path: string) => {
   <ReviewsModal />
   <slot name="after-modal" />
 
-  <script is:inline src="assets/js/vendor/jquery.js"></script>
-  <script is:inline src="assets/js/bootstrap-bundle.js"></script>
-  <script is:inline src="assets/js/nice-select.js"></script>
-  <script is:inline src="assets/js/wow.js"></script>
-  <script is:inline src="assets/js/swiper-bundle.js"></script>
-  <script is:inline src="assets/js/purecounter.js"></script>
-  <script is:inline src="assets/js/magnific-popup.js"></script>
-  <script is:inline src="assets/js/jarallax.js"></script>
-  <script is:inline src="assets/js/slider-init.js"></script>
-  <script is:inline src="assets/js/main.js"></script>
-  <script is:inline src={asset('assets/js/modal.js')}></script>
-  <script is:inline src={asset('assets/js/form-utils.js')}></script>
-  <script is:inline src={asset('assets/js/contact-form.js')}></script>
-  <script is:inline src={asset('assets/js/cookie-consent.js')}></script>
-  <script is:inline src={asset('assets/js/reviews-modal.js')}></script>
-  <script is:inline src={asset('assets/js/short-text.js')}></script>
+  <script is:inline src="/assets/js/vendor/jquery.js"></script>
+  <script is:inline src="/assets/js/bootstrap-bundle.js"></script>
+  <script is:inline src="/assets/js/nice-select.js"></script>
+  <script is:inline src="/assets/js/wow.js"></script>
+  <script is:inline src="/assets/js/swiper-bundle.js"></script>
+  <script is:inline src="/assets/js/purecounter.js"></script>
+  <script is:inline src="/assets/js/magnific-popup.js"></script>
+  <script is:inline src="/assets/js/jarallax.js"></script>
+  <script is:inline src="/assets/js/slider-init.js"></script>
+  <script is:inline src="/assets/js/main.js"></script>
+  <script is:inline src={asset('/assets/js/modal.js')}></script>
+  <script is:inline src={asset('/assets/js/form-utils.js')}></script>
+  <script is:inline src={asset('/assets/js/contact-form.js')}></script>
+  <script is:inline src={asset('/assets/js/cookie-consent.js')}></script>
+  <script is:inline src={asset('/assets/js/reviews-modal.js')}></script>
+  <script is:inline src={asset('/assets/js/short-text.js')}></script>
   <slot name="scripts" />
 </body>
 </html>

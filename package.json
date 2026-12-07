@@ -16,6 +16,9 @@
     "@astrojs/react": "^7.1.0",
     "@neondatabase/serverless": "^1.2.0",
     "@solar-icons/react": "^2.3.3",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
     "@vercel/blob": "2.8.2",
     "@vercel/schedules": "^0.0.3",
     "astro": "7.4.0",
@@ -23,7 +26,8 @@
     "google-auth-library": "^11.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "resend": "6.20.0"
+    "resend": "6.20.0",
+    "sanitize-html": "^2.18.2"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",

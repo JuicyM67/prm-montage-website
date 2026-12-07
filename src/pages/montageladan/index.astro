@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCards from '../../components/PostCards.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { organization } from '../../data/organization';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+const url = 'https://prmmontage.se/montageladan';
+const description = 'Tips och knep från PRM:s montörer om element, avlopp, kranar och montering hemma. Nytt varje tisdag och fredag.';
+const seo = {
+  title: 'Montagelådan: tips för hemmet | PRM Montage',
+  description,
+  canonical: url,
+  ogDescription: description,
+  ogImage: 'https://prmmontage.se/assets/img/brand/og-default.jpg',
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Hem', item: 'https://prmmontage.se/' },
+          { '@type': 'ListItem', position: 2, name: 'Montagelådan' },
+        ],
+      },
+      {
+        '@type': 'Blog',
+        name: 'Montagelådan',
+        url,
+        publisher: organization,
+        blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${url}/${p.slug}` })),
+      },
+    ],
+  },
+};
+---
+<BaseLayout seo={seo}>
+  <section class="cv-pagehero">
+    <div class="cv-container">
+      <ul class="cv-crumbs"><li><a href="/">Hem</a></li></ul>
+      <h1>Montagelådan</h1>
+      <p class="cv-pagehero__lead">Tips och knep från PRM:s montörer. Sådant du kan fixa själv, och när det är dags att ringa.</p>
+    </div>
+  </section>
+
+  <section class="cv-section">
+    <div class="cv-container">
+      {posts.length > 0
+        ? <PostCards posts={posts} level="h2" />
+        : <p class="ml-empty">Första tipsen kommer snart. Nytt varje tisdag och fredag.</p>}
+    </div>
+  </section>
+
+  <FinalCta heading="Vill du hellre att vi gör jobbet?" />
+</BaseLayout>
