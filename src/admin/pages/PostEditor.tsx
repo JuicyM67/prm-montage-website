@@ -8,11 +8,14 @@ import { servicePages } from '../../../lib/service-pages.mjs';
 import { nextSlot, stateOf, type PostRow } from './Posts';
 
 const services = servicePages as [string, string][];
+// Bilderna i Montagelådan (från Unsplash).
+const POST_IMAGES = ['lufta-element', 'elementet-blir-inte-varmt', 'stopp-i-avloppet', 'avstangningsventil', 'droppande-kran', 'hanga-tavlor-och-hyllor', 'rengora-vattenlas', 'rengora-golvbrunn', 'byta-silikonfog', 'hur-hogt-ska-tvn-sitta', 'spackla-hal-i-vaggen', 'justera-dorr', 'diskmaskinen-lacker', 'installera-diskmaskin-sjalv', 'varmvattenberedaren-lacker', 'byta-toalettstol-sjalv']
+  .map((n) => `/assets/img/montageladan/${n}.webp`);
 const PROJECT_IMAGES = [
   ...Array.from({ length: 14 }, (_, i) => `badrum-${String(i + 1).padStart(2, '0')}`),
   ...['bygg-01', 'bygg-02', 'bygg-03', 'bygg-04', 'bygg-05', 'kok-02', 'kok-03', 'kok-04', 'kok-05', 'hero-badrum', 'hero-bygg', 'hero-kok'],
 ].map((n) => `/assets/img/projekt/${n}.webp`)
-  .concat(['tile-vvs', 'tile-smajobb', 'tile-lampor', 'tile-kok', 'tile-ikea'].map((n) => `/assets/img/unsplash/${n}.webp`));
+  .concat(['tile-vvs', 'tile-smajobb', 'tile-lampor', 'tile-kok', 'tile-ikea'].map((n) => `/assets/img/unsplash/${n}.webp`), POST_IMAGES);
 
 interface Form {
   title: string;
@@ -235,8 +238,8 @@ function EditorForm({ id, initial, locked: initialLocked, posts, isAdmin, onClos
           <div className="adm-card" style={{ marginBottom: 16 }}>
             <div className="adm-card-head"><h2 className="adm-card-title">Bild</h2></div>
             {form.hero_image && <img src={form.hero_image} alt="" style={{ width: '100%', borderRadius: 10, marginBottom: 10 }} />}
-            <select className="adm-input" aria-label="Välj en projektbild" value={PROJECT_IMAGES.includes(form.hero_image) ? form.hero_image : ''} onChange={(e) => set('hero_image', e.target.value)}>
-              <option value="">{form.hero_image && !PROJECT_IMAGES.includes(form.hero_image) ? 'Egen uppladdad bild' : 'Ingen projektbild vald'}</option>
+            <select className="adm-input" aria-label="Välj en bild" value={PROJECT_IMAGES.includes(form.hero_image) ? form.hero_image : ''} onChange={(e) => set('hero_image', e.target.value)}>
+              <option value="">{form.hero_image && !PROJECT_IMAGES.includes(form.hero_image) ? 'Egen uppladdad bild' : 'Ingen bild vald'}</option>
               {PROJECT_IMAGES.map((src) => <option key={src} value={src}>{src.split('/').pop()}</option>)}
             </select>
             <label className="adm-btn secondary small" style={{ marginTop: 10 }}>
