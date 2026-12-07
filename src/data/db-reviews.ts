@@ -6,8 +6,8 @@ declare const process: { env: Record<string, string | undefined> };
 
 export interface DbReview extends Review { rating: number; source: string }
 
-// Betyg enligt Googles företagsprofil (hämtat 2026-11-09). Uppdatera när antalet ändras.
-export const aggregate = { ratingValue: '4.9', reviewCount: 135 };
+// Betyg enligt Googles företagsprofil (hämtat 2026-12-07). Uppdatera när antalet ändras.
+export const aggregate = { ratingValue: '4.9', reviewCount: 143 };
 
 const fallback: DbReview[] = staticReviews.map((r) => ({ ...r, rating: 5, source: 'google' }));
 
