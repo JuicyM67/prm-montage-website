@@ -17,7 +17,7 @@ interface UserRow {
 export default function Users({ me }: { me: AdminUser }) {
   const { data, error, loading, reload } = useApi<{ users: UserRow[] }>('/api/admin/users');
   const [inviting, setInviting] = useState(false);
-  const [sendingReport, setSendingReport] = useState(false);
+  const [sendingReport, setSendingReport] = useState('');
   const [notice, setNotice] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
   const isAdmin = me.role === 'admin';
 
@@ -37,15 +37,17 @@ export default function Users({ me }: { me: AdminUser }) {
       <div className="adm-head-wrap adm-head">
         <div>
           <h1 className="adm-h1">Användare</h1>
-          <p className="adm-sub">Bara inbjudna personer kan logga in. Administratörer får rapporten varje måndag.</p>
+          <p className="adm-sub">Bara inbjudna personer kan logga in. Administratörer får en veckorapport varje måndag och en månadsrapport första måndagen i månaden.</p>
         </div>
         {isAdmin && (
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button type="button" className="adm-btn secondary" disabled={sendingReport} onClick={async () => {
-              setSendingReport(true);
-              await act(() => api('/api/admin/report', { method: 'POST' }), `Rapporten skickades till ${me.email}.`);
-              setSendingReport(false);
-            }}>{sendingReport ? 'Skickar…' : 'Skicka rapporten till mig'}</button>
+            {([['weekly', 'Testa veckorapporten'], ['monthly', 'Testa månadsrapporten']] as const).map(([kind, label]) => (
+              <button key={kind} type="button" className="adm-btn secondary" disabled={sendingReport !== ''} onClick={async () => {
+                setSendingReport(kind);
+                await act(() => api('/api/admin/report', { method: 'POST', json: { kind } }), `Rapporten skickades till ${me.email}.`);
+                setSendingReport('');
+              }}>{sendingReport === kind ? 'Skickar…' : label}</button>
+            ))}
             <button type="button" className="adm-btn" onClick={() => setInviting(true)}>
               <UserPlusLinearIcon size={20} /> Bjud in
             </button>
