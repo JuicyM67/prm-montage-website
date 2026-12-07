@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { auth, inviteContext } from '../../lib/auth.mjs';
 import { query, logActivity } from '../../lib/db.mjs';
 import { guarded, json } from '../../lib/guard.mjs';
+import { REPORT_KINDS, setReport, usersWithReports } from '../../lib/report-prefs.mjs';
 
 const ROLES = ['admin', 'member'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -12,7 +13,8 @@ export const GET = guarded(async () => {
             (select max(s."createdAt") from session s where s."userId" = u.id) as last_login
        from "user" u order by u."createdAt" asc`,
   );
-  return json({ users: rows });
+  const reports = new Map((await usersWithReports()).map((u) => [u.id, u.reports]));
+  return json({ users: rows.map((r) => ({ ...r, reports: reports.get(r.id) })) });
 });
 
 // Bjud in: skapar användaren och skickar en magic link med välkomstmejl.
@@ -65,8 +67,18 @@ export const PUT = guarded(async (request, me) => {
 
 // Ändra roll (administratör eller medlem). Man kan inte ändra sin egen roll, så att det alltid finns en administratör kvar.
 export const PATCH = guarded(async (request, me) => {
-  const { id, role } = await request.json().catch(() => ({}));
+  const { id, role, report, enabled } = await request.json().catch(() => ({}));
   if (!id || typeof id !== 'string') return json({ error: 'id saknas.' }, 400);
+
+  // Slå på eller av ett rapportmejl för en användare (även sin egen).
+  if (report !== undefined) {
+    if (!REPORT_KINDS.includes(report) || typeof enabled !== 'boolean') return json({ error: 'Ogiltig begäran.' }, 400);
+    const { rows } = await query('select name from "user" where id = $1', [id]);
+    if (!rows.length) return json({ error: 'Hittade inte användaren.' }, 404);
+    await setReport(id, report, enabled);
+    await logActivity({ userId: me.id, action: 'user.report', subject: rows[0].name, meta: { report, enabled } });
+    return json({ ok: true });
+  }
   if (!ROLES.includes(role)) return json({ error: 'Ogiltig roll.' }, 400);
   if (id === me.id) return json({ error: 'Du kan inte ändra din egen roll.' }, 400);
   const { rows } = await query('update "user" set role = $2, "updatedAt" = now() where id = $1 returning name, email', [id, role]);

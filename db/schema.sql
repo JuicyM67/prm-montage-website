@@ -107,3 +107,10 @@ create table if not exists review_invites (
   review_id     integer references reviews(id) on delete set null
 );
 create index if not exists review_invites_created_idx on review_invites (created_at desc);
+
+-- Vem som får rapportmejlen (väljs under Användare i admin). Utan rad gäller: administratörer får båda, övriga ingen.
+create table if not exists report_prefs (
+  user_id  text primary key references "user"(id) on delete cascade,
+  weekly   boolean not null,
+  monthly  boolean not null
+);

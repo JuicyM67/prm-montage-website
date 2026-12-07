@@ -43,6 +43,7 @@ export function describeActivity(a: { action: string; subject: string | null; us
     case 'user.role': return `${who} gjorde ${subject} till ${a.meta?.role === 'admin' ? 'administratör' : 'medlem'}`;
     case 'report.sent': return `${a.meta?.kind === 'monthly' ? 'Månadsrapporten' : 'Veckorapporten'} skickades till ${subject}`;
     case 'report.test': return `${who} skickade rapporten till sig själv`;
+    case 'user.report': return `${who} slog ${a.meta?.enabled ? 'på' : 'av'} ${a.meta?.report === 'monthly' ? 'månadsrapporten' : 'veckorapporten'} för ${subject}`;
     case 'user.removed': return `${who} tog bort ${subject}`;
     default: return `${who}: ${a.action}${subject ? ' – ' + subject : ''}`;
   }

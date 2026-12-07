@@ -10,6 +10,7 @@ interface UserRow {
   email: string;
   role: string | null;
   banned: boolean;
+  reports: { weekly: boolean; monthly: boolean };
   created_at: string;
   last_login: string | null;
 }
@@ -37,7 +38,7 @@ export default function Users({ me }: { me: AdminUser }) {
       <div className="adm-head-wrap adm-head">
         <div>
           <h1 className="adm-h1">Användare</h1>
-          <p className="adm-sub">Bara inbjudna personer kan logga in. Administratörer får en veckorapport varje måndag och en månadsrapport första måndagen i månaden.</p>
+          <p className="adm-sub">Bara inbjudna personer kan logga in. Kryssa i vem som får veckorapporten (varje måndag) och månadsrapporten (första måndagen i månaden).</p>
         </div>
         {isAdmin && (
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -62,10 +63,10 @@ export default function Users({ me }: { me: AdminUser }) {
       <div className="adm-table-wrap">
         <table className="adm-table">
           <thead>
-            <tr><th>Namn</th><th>Roll</th><th>Status</th><th className="num">Senast inloggad</th>{isAdmin && <th />}</tr>
+            <tr><th>Namn</th><th>Roll</th><th>Rapporter</th><th>Status</th><th className="num">Senast inloggad</th>{isAdmin && <th />}</tr>
           </thead>
           <tbody>
-            {loading && !data && <tr><td colSpan={5}><div className="adm-skeleton" /></td></tr>}
+            {loading && !data && <tr><td colSpan={6}><div className="adm-skeleton" /></td></tr>}
             {data?.users.map((u) => (
               <tr key={u.id}>
                 <td>
@@ -90,6 +91,26 @@ export default function Users({ me }: { me: AdminUser }) {
                       <option value="member">Medlem</option>
                     </select>
                   ) : (u.role === 'admin' ? 'Administratör' : 'Medlem')}
+                </td>
+                <td>
+                  <div style={{ display: 'flex', gap: 14, whiteSpace: 'nowrap' }}>
+                    {([['weekly', 'Vecka'], ['monthly', 'Månad']] as const).map(([kind, label]) => (
+                      <label key={kind} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: isAdmin ? 'pointer' : 'default' }}>
+                        <input
+                          type="checkbox"
+                          style={{ width: 16, height: 16, accentColor: 'var(--adm-accent)' }}
+                          checked={u.reports[kind]}
+                          disabled={!isAdmin || u.banned}
+                          aria-label={`${kind === 'weekly' ? 'Veckorapport' : 'Månadsrapport'} till ${u.name}`}
+                          onChange={(e) => {
+                            const enabled = e.target.checked;
+                            act(() => api('/api/admin/users', { method: 'PATCH', json: { id: u.id, report: kind, enabled } }), `${u.name} får ${enabled ? 'nu' : 'inte längre'} ${kind === 'weekly' ? 'veckorapporten' : 'månadsrapporten'}.`);
+                          }}
+                        />
+                        {label}
+                      </label>
+                    ))}
+                  </div>
                 </td>
                 <td>
                   {u.banned ? <span className="adm-pill warn">Avstängd</span>
