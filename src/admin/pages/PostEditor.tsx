@@ -9,7 +9,7 @@ import { nextSlot, stateOf, type PostRow } from './Posts';
 
 const services = servicePages as [string, string][];
 // Bilderna i Montagelådan (från Unsplash).
-const POST_IMAGES = ['lufta-element', 'elementet-blir-inte-varmt', 'stopp-i-avloppet', 'avstangningsventil', 'droppande-kran', 'hanga-tavlor-och-hyllor', 'rengora-vattenlas', 'rengora-golvbrunn', 'byta-silikonfog', 'hur-hogt-ska-tvn-sitta', 'spackla-hal-i-vaggen', 'justera-dorr', 'diskmaskinen-lacker', 'installera-diskmaskin-sjalv', 'varmvattenberedaren-lacker', 'byta-toalettstol-sjalv']
+const POST_IMAGES = ['lufta-element', 'elementet-blir-inte-varmt', 'stopp-i-avloppet', 'avstangningsventil', 'droppande-kran', 'hanga-tavlor-och-hyllor', 'rengora-vattenlas', 'rengora-golvbrunn', 'byta-silikonfog', 'hur-hogt-ska-tvn-sitta', 'spackla-hal-i-vaggen', 'justera-dorr', 'diskmaskinen-lacker', 'installera-diskmaskin-sjalv', 'varmvattenberedaren-lacker', 'byta-toalettstol-sjalv', 'rot-avdraget-2027', 'imma-pa-fonstren', 'renovera-kok-i-var', 'mala-eller-byta-koksluckor', 'rengora-tvattmaskinen', 'toaletten-rinner', 'rengora-diskmaskinen', 'tvatta-och-olja-altanen', 'bygglov-for-altan', 'bygga-altan', 'smajobb-fore-visningen', 'rengora-koksflakten', 'installera-tvattmaskin-vid-flytt', 'byta-las-nar-du-flyttar', 'satta-upp-gardinstang', 'bygga-garderob', 'olja-bankskivan', 'vattensakra-fore-semestern', 'vatten-i-sommarstugan', 'lukt-fran-avloppet']
   .map((n) => `/assets/img/montageladan/${n}.webp`);
 const PROJECT_IMAGES = [
   ...Array.from({ length: 14 }, (_, i) => `badrum-${String(i + 1).padStart(2, '0')}`),

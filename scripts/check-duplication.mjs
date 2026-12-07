@@ -35,7 +35,7 @@ const GROUPS = [
   { name: 'IKEA-köksmontering × ort', test: (s) => /^ikea-koksmontering-.+/.test(s), enforce: true },
   { name: 'VVS småjobb (fristående sidor)', test: (s) => ['byta-vattenlas', 'byta-badkar', 'byta-diskho', 'montera-bankskiva', 'byta-blandare', 'byta-handfat-kommod', 'laga-lackande-blandare', 'installera-diskmaskin', 'byta-toalettstol', 'byta-varmvattenberedare'].includes(s), enforce: true, onlyFor: ['byta-vattenlas', 'byta-badkar', 'byta-diskho', 'montera-bankskiva', 'byta-blandare'] },
   // Posterna i Montagelådan jämförs med varandra och med tjänstesidorna de länkar till; bara posterna kan fälla bygget.
-  { name: 'Montagelådan', test: (s) => s.startsWith('montageladan/') || ['byta-termostat-element', 'byta-vattenlas', 'vattenlacka-stockholm', 'laga-lackande-blandare', 'montera-hyllor-tavlor-gardinstanger', 'montera-duschvagg', 'montera-tv-pa-vagg', 'handyman-stockholm', 'montera-dorr-dorrstangare', 'installera-diskmaskin', 'byta-varmvattenberedare', 'byta-toalettstol'].includes(s), enforce: true, onlyFor: (s) => s.startsWith('montageladan/') },
+  { name: 'Montagelådan', test: (s) => s.startsWith('montageladan/') || ['byta-termostat-element', 'byta-vattenlas', 'vattenlacka-stockholm', 'laga-lackande-blandare', 'montera-hyllor-tavlor-gardinstanger', 'montera-duschvagg', 'montera-tv-pa-vagg', 'handyman-stockholm', 'montera-dorr-dorrstangare', 'installera-diskmaskin', 'byta-varmvattenberedare', 'byta-toalettstol', 'koksrenovering-stockholm', 'altanbygge-i-stockholm', 'snickeri-stockholm', 'installera-tvattmaskin', 'byta-las-cylinder', 'mobelmontering-stockholm', 'montera-bankskiva'].includes(s), enforce: true, onlyFor: (s) => s.startsWith('montageladan/') },
 ];
 
 const decode = (s) =>
