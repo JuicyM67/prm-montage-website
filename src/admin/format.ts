@@ -41,6 +41,8 @@ export function describeActivity(a: { action: string; subject: string | null; us
     case 'user.invited': return `${who} bjöd in ${subject}`;
     case 'user.reinvited': return `${who} skickade om inbjudan till ${subject}`;
     case 'user.role': return `${who} gjorde ${subject} till ${a.meta?.role === 'admin' ? 'administratör' : 'medlem'}`;
+    case 'report.sent': return `Veckorapporten skickades till ${subject}`;
+    case 'report.test': return `${who} skickade rapporten till sig själv`;
     case 'user.removed': return `${who} tog bort ${subject}`;
     default: return `${who}: ${a.action}${subject ? ' – ' + subject : ''}`;
   }

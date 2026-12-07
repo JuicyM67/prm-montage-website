@@ -17,6 +17,7 @@ interface UserRow {
 export default function Users({ me }: { me: AdminUser }) {
   const { data, error, loading, reload } = useApi<{ users: UserRow[] }>('/api/admin/users');
   const [inviting, setInviting] = useState(false);
+  const [sendingReport, setSendingReport] = useState(false);
   const [notice, setNotice] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
   const isAdmin = me.role === 'admin';
 
@@ -36,12 +37,19 @@ export default function Users({ me }: { me: AdminUser }) {
       <div className="adm-head-wrap adm-head">
         <div>
           <h1 className="adm-h1">Användare</h1>
-          <p className="adm-sub">Bara inbjudna personer kan logga in</p>
+          <p className="adm-sub">Bara inbjudna personer kan logga in. Administratörer får rapporten varje måndag.</p>
         </div>
         {isAdmin && (
-          <button type="button" className="adm-btn" onClick={() => setInviting(true)}>
-            <UserPlusLinearIcon size={20} /> Bjud in
-          </button>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <button type="button" className="adm-btn secondary" disabled={sendingReport} onClick={async () => {
+              setSendingReport(true);
+              await act(() => api('/api/admin/report', { method: 'POST' }), `Rapporten skickades till ${me.email}.`);
+              setSendingReport(false);
+            }}>{sendingReport ? 'Skickar…' : 'Skicka rapporten till mig'}</button>
+            <button type="button" className="adm-btn" onClick={() => setInviting(true)}>
+              <UserPlusLinearIcon size={20} /> Bjud in
+            </button>
+          </div>
         )}
       </div>
 
