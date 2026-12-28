@@ -1,4 +1,16 @@
 ---
+import SakerVatten from '../SakerVatten.astro';
+
+// Visa företagsauktorisationen även i faktaraden på startsidan, om oss och VVS-sidorna.
+const path = Astro.url.pathname.replace(/(?:index)?\.html$/, '');
+const showVvs = path.startsWith('/byta-blandare-') || [
+  '/', '/om-oss', '/vvs-badrum', '/rormokare-stockholm', '/rormokare-upplands-vasby',
+  '/akut-rormokare-stockholm', '/vattenlacka-stockholm', '/laga-lackande-blandare',
+  '/byta-blandare', '/byta-handfat-kommod', '/montera-duschvagg', '/installera-takdusch',
+  '/montera-duschset', '/byta-vattenlas', '/byta-diskho', '/byta-badkar', '/byta-toalettstol',
+  '/byta-varmvattenberedare', '/byta-termostat-element', '/installera-diskmaskin', '/installera-tvattmaskin',
+].includes(path);
+
 // Fyra nyckeltal (bara sådant som redan står på sajten).
 const stats = [
   { n: '4,9', l: 'Betyg på Google' },
@@ -8,9 +20,10 @@ const stats = [
 ];
 ---
 <section class="cv-stats">
-  <div class="cv-container">
+  <div class:list={['cv-container', { 'cv-stats--vvs': showVvs }]}>
     <dl class="cv-stats__grid">
       {stats.map((s) => <div class="cv-stat"><dt>{s.l}</dt><dd>{s.n}</dd></div>)}
     </dl>
+    {showVvs && <div class="cv-stats__vvs"><SakerVatten /></div>}
   </div>
 </section>

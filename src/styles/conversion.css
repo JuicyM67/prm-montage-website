@@ -203,6 +203,20 @@
 .cv-stat { display: flex; flex-direction: column-reverse; gap: 4px; text-align: center; }
 .cv-stat dd { margin: 0; font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -.02em; color: var(--nt-orange); line-height: 1.1; }
 .cv-stat dt { font-weight: 500; font-size: .92rem; color: var(--nt-gray); }
+.cv-stats__vvs { display: flex; justify-content: center; border-top: 1px solid var(--cv-border); padding-top: 20px; }
+@media (max-width: 389px) {
+  .cv-stats--vvs .cv-stats__grid { grid-template-columns: .87fr 1.13fr; column-gap: 12px; }
+  .cv-stats--vvs dt { font-size: .875rem; }
+}
+@media (min-width: 768px) {
+  .cv-stats--vvs .cv-stats__grid { grid-template-columns: .85fr 1.1fr .85fr 1.2fr; }
+}
+@media (min-width: 992px) {
+  .cv-stats--vvs { display: flex; align-items: center; gap: 24px; }
+  .cv-stats--vvs .cv-stats__grid { flex: 1; }
+  .cv-stats--vvs dd { font-size: clamp(1.7rem, 3.25vw, 2.3rem); }
+  .cv-stats__vvs { border-top: 0; border-left: 1px solid var(--cv-border); padding: 0 0 0 24px; }
+}
 
 /* Bento */
 .cv-bento { display: grid; gap: 16px; }

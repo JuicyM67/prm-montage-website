@@ -1,0 +1,35 @@
+---
+import { asset } from '../lib/asset';
+
+// Originalmärket från PRM:s företagsprofil hos Säker Vatten (default-logo-vvs-v2.png).
+const profile = 'https://sakervatten.se/company/1233740/prm-montage-ab/';
+const logo = asset('/assets/img/brand/saker-vatten-vvs.png');
+---
+<a class="sv-badge" href={profile} target="_blank" rel="noopener">
+  <img src={logo} width="421" height="595" loading="lazy" alt="Auktoriserat VVS-företag" />
+  <span>
+    <strong>Säker Vatten</strong>
+    <span class="sv-link">Se vår auktorisation <span aria-hidden="true">↗</span></span>
+  </span>
+</a>
+
+<style>
+  .sv-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    max-width: 100%;
+    text-decoration: none;
+    color: var(--nt-navy-dark);
+    line-height: 1.4;
+  }
+  .sv-badge img { width: 76px; height: auto; flex: none; background: white; border-radius: 6px; }
+  .sv-badge > span { color: inherit; }
+  .sv-badge strong { display: block; font-size: 1.13rem; font-weight: 700; }
+  .sv-link { font-size: .88rem; color: var(--nt-orange-dark); text-underline-offset: 3px; }
+  .sv-badge:hover .sv-link { text-decoration: underline; }
+  .sv-badge:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+  :global(.cv-footer) .sv-badge { margin-top: 24px; color: white; gap: 16px; }
+  :global(.cv-footer) .sv-link { color: rgb(255 255 255 / .8); }
+</style>
