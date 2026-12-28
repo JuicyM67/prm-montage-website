@@ -34,6 +34,8 @@ Avgränsade jobb som utförs av samma hantverkare som de större projekten:
 - [Byta diskho](https://prmmontage.se/byta-diskho): Montering och byte av diskho i befintlig bänk, med blandare, vattenlås och diskmaskinsanslutning.
 - [Montera bänkskiva](https://prmmontage.se/montera-bankskiva): Montering och byte av bänkskiva och köksbänk i befintligt kök.
 - [Montera duschvägg](https://prmmontage.se/montera-duschvagg): Montering av duschvägg, duschhörn och duschkabin, inkl. förborrning i kakel.
+- [Installera takdusch](https://prmmontage.se/installera-takdusch): Installation av takdusch med befintlig eller ny duschblandare i Stockholm.
+- [Montera duschset](https://prmmontage.se/montera-duschset): Byte och montering av duschstång, handdusch, hållare och slang i Stockholm.
 - [Installera diskmaskin](https://prmmontage.se/installera-diskmaskin): Installation och byte av diskmaskin — vatten, avlopp och tätt underlägg.
 - [Installera tvättmaskin](https://prmmontage.se/installera-tvattmaskin): Installation av tvättmaskin — vatten, avlopp, el och injustering.
 - [Eluttag till tvättmaskin & diskmaskin](https://prmmontage.se/eluttag-tvattmaskin-diskmaskin): Nytt jordat eluttag till tvättmaskin eller diskmaskin, fast pris 2 205 kr.

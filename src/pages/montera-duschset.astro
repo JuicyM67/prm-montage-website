@@ -1,0 +1,87 @@
+---
+import SmallJobPage from '../components/SmallJobPage.astro';
+import type { JobPageProps } from '../components/small-job-types';
+
+const page: JobPageProps = {
+  slug: 'montera-duschset',
+  title: 'Montera duschset och duschstång i Stockholm | PRM Montage',
+  description: 'Vi byter och monterar duschset med handdusch, slang och duschstång i Stockholm. Vi ser om de gamla fästena kan användas. Begär kostnadsfri offert.',
+  heroImage: 'assets/img/projekt/badrum-11.webp',
+  heroPosition: 'right 25%',
+  showInstallationSeal: true,
+  heroAlt: 'Handdusch med slang och duschstång intill en duschvägg i glas',
+  crumbs: [{ name: 'VVS & Badrum', href: '/vvs-badrum' }],
+  h1: 'Montera duschset i Stockholm',
+  lead: 'Vi byter duschstång, hållare, slang och handdusch. Du kan ofta behålla blandaren och använda de gamla fästpunkterna.',
+  h2: 'Ny handdusch på rätt höjd',
+  intro: [
+    'Glider handduschen ner så fort du släpper den? Eller är slangen för kort för att skölja ur badkaret? Ibland räcker det att byta hållaren eller slangen. Är flera delar slitna kan vi montera ett nytt duschset vid samma besök.',
+    'PRM Montage monterar duschset i hela Stockholm. Vi hjälper dig välja placering så att både långa och korta familjemedlemmar når handduschen. Du får ett fast pris innan vi börjar och <a href="/garanti#installation">10 års garanti på installation</a>.',
+  ],
+  checklistTitle: 'Det här gör vi vid byte av duschset',
+  checklist: [
+    'Vi ser hur den gamla stången sitter och jämför fästena med den nya modellen.',
+    'Vi demonterar de delar som ska bytas och bedömer befintliga fästpunkter.',
+    'Vi monterar duschstången och justerar handduschens höjd och vinkel.',
+    'Vi kopplar slangen till blandaren och handduschen.',
+    'Vi provar duschen, kontrollerar att kopplingarna är täta och att hållaren sitter kvar på vald höjd.',
+  ],
+  sections: [
+    {
+      h: 'Kan den nya duschstången sitta i de gamla hålen?',
+      paras: [
+        'En ny stång kan vara lika lång som den gamla och ändå ha ett annat avstånd mellan fästena. Mät från mitten av det övre väggfästet till mitten av det nedre. Låt stången sitta kvar och skicka gärna en bild där båda fästena syns.',
+        'På vissa duschstänger kan ett av fästena flyttas längs stången. Det ger fler möjligheter att använda samma hål i kaklet. Vi bedömer skicket på plats och går igenom alternativen med dig om fästpunkterna behöver ändras.',
+      ],
+    },
+    {
+      h: 'Duschset vid badkar eller i duschhörna',
+      paras: [
+        'Vid ett badkar kan det vara praktiskt att nå handduschen även när du sitter ner. Vi ser till att slangen räcker dit du vill använda den och att hållaren går att vinkla in mot badkaret.',
+        'I en trång duschhörna behöver både handtaget och slangen gå fria när du viker in en <a href="/montera-duschvagg">duschvägg</a>. Vi provar placeringen tillsammans med dig innan stången sätts upp.',
+      ],
+    },
+    {
+      h: 'Vad behöver vi för att lämna en offert?',
+      paras: [
+        'Bifoga en bild på duschplatsen och gärna en länk till det nya setet. Skriv om du vill byta allt eller bara en del. Om det droppar från själva kranen när vattnet är avstängt kan vi också undersöka om du behöver <a href="/laga-lackande-blandare">laga blandaren</a>.',
+      ],
+    },
+  ],
+  faqTitle: 'Vanliga frågor om montering av duschset',
+  faqs: [
+    {
+      q: 'Vad kostar det att montera ett duschset?',
+      a: 'Ett byte av slang och handdusch kräver mindre arbete än att flytta en duschstång eller byta väggfästen. Vi lämnar en kostnadsfri offert utifrån vad som behöver göras i ditt badrum.',
+    },
+    {
+      q: 'Ingår en ny blandare i ett duschset?',
+      a: 'Ett vanligt duschset består av handdusch, slang, stång och hållare. Kontrollera produktbeskrivningen för just din modell. Vill du även <a href="/byta-blandare">byta duschblandare</a> kan vi ta med det i samma offert.',
+    },
+    {
+      q: 'Kan ni byta bara hållaren på duschstången?',
+      a: 'Ja, om det finns en hållare som passar stångens form och diameter. Skicka en närbild på hållaren och gärna namnet på tillverkaren så kan vi bedöma om stången kan sitta kvar.',
+    },
+    {
+      q: 'Monterar ni duschset som jag har köpt själv?',
+      a: 'Ja. Har du redan köpt ett set kan du bifoga en bild av förpackningen eller monteringsanvisningen när du begär offert.',
+    },
+    {
+      q: 'Jag vill ha både handdusch och en fast dusch ovanför huvudet. Vad ska jag välja?',
+      a: 'Titta på en <a href="/installera-takdusch">takdusch med handdusch</a>. Där kan du växla mellan en fast taksil och handduschen med ett reglage.',
+    },
+  ],
+  serviceType: 'Montering och byte av duschset och duschstång',
+  serviceName: 'Montera duschset i Stockholm',
+  defaultService: 'VVS & Badrum',
+  ctaHeading: 'Behöver du hjälp med ditt duschset?',
+  relatedTitle: 'Fler installationer i badrummet',
+  related: [
+    { href: '/installera-takdusch', label: 'Installera takdusch' },
+    { href: '/byta-blandare', label: 'Byta blandare' },
+    { href: '/montera-duschvagg', label: 'Montera duschvägg' },
+    { href: '/byta-handfat-kommod', label: 'Byta kommod och handfat' },
+  ],
+};
+---
+<SmallJobPage {...page} />

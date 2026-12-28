@@ -1,19 +1,55 @@
 ---
-// Hero i SaaS-stil: centrerad. Rubrik (två rader), ingress, två CTA:er och en visuell yta (slot) under.
+import InstallationSeal from '../InstallationSeal.astro';
 interface Props { title: string; sub?: string; accent?: string; lead: string }
 const { title, sub, accent, lead } = Astro.props;
 ---
 <section class="cv-hero cv-hero--saas cv-hero--center">
   <div class="cv-container">
     <div class="cv-hero__copy">
-      <h1>{title}{sub && <span class="cv-h1-sub">{sub}{accent && <> <span class="cv-grad">{accent}</span></>}</span>}</h1>
+      <div class="hero-heading">
+        <h1>{title}{sub && <span class="cv-h1-sub">{sub}{accent && <> <span class="cv-grad">{accent}</span></>}</span>}</h1>
+        <InstallationSeal placement="home" />
+      </div>
       <p class="cv-hero__lead">{lead}</p>
       <div class="cv-btn-row">
         <a href="/kontakt" class="cv-btn cv-btn--primary hire-btn">Begär kostnadsfri offert</a>
         <a href="tel:+46852027977" class="cv-btn cv-btn--ghost"><i class="fas fa-phone"></i> Ring 08-520 279 77</a>
       </div>
-      <ul class="cv-hero__note"><li><i class="fas fa-check"></i>Fast pris</li><li><i class="fas fa-check"></i>Egna hantverkare</li><li><i class="fas fa-check"></i>Garanti</li></ul>
+      <ul class="cv-hero__note"><li><i class="fas fa-check"></i>Fast pris</li><li><i class="fas fa-check"></i>Egna hantverkare</li><li><i class="fas fa-check"></i>Försäkrade</li></ul>
     </div>
     <slot />
   </div>
 </section>
+
+<style>
+  .cv-hero__copy { position: relative; max-width: 1040px; }
+  /* Låt bildhörnet med garantin synas även på lägre laptopskärmar. */
+  @media (min-width: 992px) and (max-height: 840px) {
+    .cv-hero--center { padding-top: 24px; --gallery-gap: 28px; }
+    .hero-heading h1 { margin-top: 8px; }
+  }
+  @media (min-width: 992px) and (max-width: 1119px) and (max-height: 750px) {
+    .hero-heading h1 { font-size: 2.75rem; margin-bottom: 12px; }
+    .cv-hero--center .cv-hero__lead { font-size: 1rem; margin-bottom: 16px; }
+    .cv-hero__note { margin-top: 12px; }
+  }
+  @media (max-width: 991px) {
+    .cv-hero--center { padding-top: 24px; }
+    .hero-heading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 3vw, 28px);
+      margin: 0 auto 18px;
+      text-align: left;
+    }
+    .hero-heading h1 { margin: 0; font-size: clamp(1.65rem, 8.5vw, 3rem); }
+  }
+  @media (max-width: 575px) {
+    .cv-hero--center .cv-hero__lead { font-size: 1rem; line-height: 1.5; margin-bottom: 20px; }
+  }
+  @media (max-width: 575px) and (max-height: 660px) {
+    .cv-hero__copy { display: flex; flex-direction: column; }
+    .cv-hero--center .cv-hero__lead { order: 1; margin: 18px auto 0; }
+  }
+</style>

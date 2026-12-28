@@ -11,6 +11,8 @@ export interface JobPageProps {
   ogImage?: string;
   heroImage: string;
   heroAlt: string;
+  heroPosition?: string;
+  showInstallationSeal?: boolean;
   h1: string;
   lead?: string;
   crumbs: Crumb[];

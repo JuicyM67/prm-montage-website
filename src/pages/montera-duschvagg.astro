@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import InstallationSeal from '../components/InstallationSeal.astro';
 import ProofBar from '../components/ProofBar.astro';
 import SectionHeader from '../components/landing/SectionHeader.astro';
 import ReviewStrip from '../components/ReviewStrip.astro';
@@ -12,7 +13,7 @@ const seo = {
   "description": "Montering av duschvägg och duschhörn i Stockholm till fast pris. Fackmannamässig installation av duschvägg i badrum. Kostnadsfri offert.",
   "canonical": "https://prmmontage.se/montera-duschvagg",
   "ogDescription": "Montering av duschvägg, duschhörn och duschkabin i Stockholm — till fast pris av egna hantverkare.",
-  "ogImage": "https://prmmontage.se/assets/img/projekt/badrum-06.webp",
+  "ogImage": "https://prmmontage.se/assets/img/projekt/badrum-10.webp",
   "jsonLd": {
     "@context": "https://schema.org",
     "@graph": [
@@ -119,6 +120,7 @@ const seo = {
     <div class="cv-container">
       <ul class="cv-crumbs"><li><a href="/">Hem</a></li><li><a href="/tjanster">Tjänster</a></li></ul>
       <h1>Montering av duschvägg i Stockholm</h1>
+      <p class="cv-pagehero__lead">Vi mäter in, monterar och justerar glasväggar och duschdörrar. Få ett fast pris för ditt badrum, även om du redan har köpt duschväggen.</p>
       <div class="cv-btn-row">
         <a href="/kontakt" class="cv-btn cv-btn--primary hire-btn">Begär kostnadsfri offert</a>
         <a href="tel:+46852027977" class="cv-btn cv-btn--outline-light"><i class="fas fa-phone"></i> Ring 08-520 279 77</a>
@@ -127,7 +129,12 @@ const seo = {
     </div>
   </section>
 
-  <div class="cv-pageshot-wrap"><div class="cv-container cv-pageshot"><img src="assets/img/projekt/badrum-06.webp" width="1400" height="560" alt="Badrum med monterad duschvägg, utfört av PRM Montage i Stockholm" fetchpriority="high"></div></div>
+  <div class="cv-pageshot-wrap">
+    <div class="cv-container cv-pageshot">
+      <img src="assets/img/projekt/badrum-10.webp" width="1400" height="560" alt="Duschhörn med svarta profiler intill en kommod i ett badrum i Stockholm" fetchpriority="high">
+      <InstallationSeal placement="service" />
+    </div>
+  </div>
 
   <ProofBar />
 
@@ -172,11 +179,19 @@ const seo = {
           </ul>
 
           <div class="mb-45">
-            <img src="assets/img/projekt/badrum-08.webp" width="900" height="675" loading="lazy" alt="Duschhörna monterad av PRM Montage i ett badrum i Stockholm" class="w-100" style="border-radius:12px;aspect-ratio:16/9;height:auto;object-fit:cover;">
+            <img src="assets/img/projekt/badrum-01.webp" width="900" height="675" loading="lazy" alt="Duschhörna monterad av PRM Montage i ett badrum i Stockholm" class="w-100" style="border-radius:12px;aspect-ratio:16/9;height:auto;object-fit:cover;">
           </div>
 
           <h3 style="color:var(--nt-navy);font-weight:700;margin-bottom:18px;">Duschvägg eller duschhörn?</h3>
           <p class="mb-25" style="color:var(--nt-gray);line-height:1.85;font-size:1.02rem;">En duschvägg är en enskild glasvägg, ofta mot badkar eller i ena sidan av duschen. Ett duschhörn har två väggar och bildar ett hörn. Vi monterar båda, liksom vikbara och skjutbara dörrar.</p>
+
+          <h3>Fast glasvägg, vikdörr eller skjutdörr?</h3>
+          <p>En fast glasvägg ger en öppen ingång till duschen. Bredden behöver räcka för att fånga upp stänk samtidigt som du har plats att gå förbi. Ska vi även <a href="/installera-takdusch">installera en takdusch</a> tar vi hänsyn till var duschhuvudet hamnar i förhållande till öppningen.</p>
+          <p>I ett litet badrum kan du vinna golvyta med en vikdörr som fälls in efter duschen. Vi kontrollerar att dörren går förbi blandaren och att handtaget inte tar i <a href="/byta-handfat-kommod">kommoden</a>. En skjutdörr är ett annat alternativ om toaletten står nära duschen.</p>
+
+          <h3>Så mäter du duschplatsen inför en offert</h3>
+          <p>Ska duschdörren sitta mellan två väggar? Mät öppningen nere vid golvet, i mitten och upptill. Bredden kan skilja sig även om väggarna ser raka ut. För ett duschhörn mäter du i stället längs båda väggarna från hörnet till den tänkta ytterkanten.</p>
+          <p>Skicka måtten, en bild på hela duschplatsen och gärna en länk till modellen. Om en gammal duschvägg ska bort vill vi också se hur profilerna sitter i dag. Vi går igenom vad som behöver göras med befintliga fästen och ger dig ett fast pris. Du får <a href="/garanti#installation">10 års garanti på installation</a>.</p>
 
           <h3 style="color:var(--nt-navy);font-weight:700;margin-bottom:18px;">Duschvägg när rören sitter utanpå väggen</h3>
           <p class="mb-25" style="color:var(--nt-gray);line-height:1.85;font-size:1.02rem;">Sitter blandaren eller rören utanpå väggen kan duschväggen behöva anpassas efter dem. Vi tittar på hur väggen kan passas in kring rören innan vi borrar.</p>

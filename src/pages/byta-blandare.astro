@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import InstallationSeal from '../components/InstallationSeal.astro';
 import ProofBar from '../components/ProofBar.astro';
 import SectionHeader from '../components/landing/SectionHeader.astro';
 import ReviewStrip from '../components/ReviewStrip.astro';
@@ -12,7 +13,7 @@ const seo = {
   "description": "Byta blandare i Stockholm? Vi byter köksblandare, tvättställsblandare och duschblandare av behöriga VVS-montörer. Fast pris och kostnadsfri offert.",
   "canonical": "https://prmmontage.se/byta-blandare",
   "ogDescription": "Byte och montering av blandare i kök och badrum i Stockholm — till fast pris av behöriga VVS-montörer.",
-  "ogImage": "https://prmmontage.se/assets/img/projekt/badrum-07.webp",
+  "ogImage": "https://prmmontage.se/assets/img/projekt/badrum-13.webp",
   "jsonLd": {
     "@context": "https://schema.org",
     "@graph": [
@@ -119,6 +120,7 @@ const seo = {
     <div class="cv-container">
       <ul class="cv-crumbs"><li><a href="/">Hem</a></li><li><a href="/tjanster">Tjänster</a></li></ul>
       <h1>Byta &amp; montera blandare i Stockholm</h1>
+      <p class="cv-pagehero__lead">Vi installerar blandare i kök, vid handfatet och i duschen. Skicka en bild på anslutningarna så får du en offert till fast pris.</p>
       <div class="cv-btn-row">
         <a href="/kontakt" class="cv-btn cv-btn--primary hire-btn">Begär kostnadsfri offert</a>
         <a href="tel:+46852027977" class="cv-btn cv-btn--outline-light"><i class="fas fa-phone"></i> Ring 08-520 279 77</a>
@@ -127,7 +129,12 @@ const seo = {
     </div>
   </section>
 
-  <div class="cv-pageshot-wrap"><div class="cv-container cv-pageshot"><img src="assets/img/projekt/badrum-07.webp" width="1400" height="560" alt="Badrum med nymonterad blandare, utfört av PRM Montage i Stockholm" fetchpriority="high"></div></div>
+  <div class="cv-pageshot-wrap">
+    <div class="cv-container cv-pageshot">
+      <img src="assets/img/projekt/badrum-13.webp" width="1400" height="560" alt="Badrum med nymonterad blandare, utfört av PRM Montage i Stockholm" fetchpriority="high">
+      <InstallationSeal placement="service" />
+    </div>
+  </div>
 
   <ProofBar />
 
@@ -181,6 +188,14 @@ const seo = {
           <p class="mb-25" style="color:var(--nt-gray);line-height:1.85;font-size:1.02rem;"><strong>Köksblandare.</strong> Köksblandaren används mest och slits först. Vi byter både vanliga blandare och modeller med utdragbar slang eller avstängning för diskmaskin, och tittar samtidigt på slangar och kopplingar under diskbänken.</p>
           <p class="mb-25" style="color:var(--nt-gray);line-height:1.85;font-size:1.02rem;"><strong>Duschblandare och termostatblandare.</strong> Vid byte av duschblandare kontrollerar vi anslutningarna i väggen och att duschen blir tät och håller jämn temperatur.</p>
           <p class="mb-25" style="color:var(--nt-gray);line-height:1.85;font-size:1.02rem;"><strong>Tvättställsblandare.</strong> Blandaren på handfatet går snabbast att byta och kan ofta kombineras med nytt vattenlås eller nya anslutningsslangar vid samma besök.</p>
+
+          <h3>Installera en ny blandare i badrummet</h3>
+          <p>Har du valt ett tvättställ som står ovanpå en bänkskiva? Då behöver pipen nå över kanten och mynna en bit in i skålen. Vi jämför blandarens höjd och räckvidd med handfatets mått. Under bänken kontrollerar vi att slangarna får plats även när du stänger lådan. Vi kan också <a href="/byta-handfat-kommod">montera handfat och kommod</a> samtidigt.</p>
+          <p>I duschen behöver blandaren passa både väggens vattenanslutningar och den dusch du valt. Skicka en bild där kopplingarna syns och gärna modellnamnet på den nya blandaren. Ska vi även <a href="/installera-takdusch">installera en takdusch</a> eller <a href="/montera-duschset">montera ett duschset</a> kontrollerar vi att delarna passar ihop.</p>
+
+          <h3>Köksblandare vid fönster eller under överskåp</h3>
+          <p>En hög pip kan vara praktisk när du fyller stora kastruller. Sitter diskhon framför ett fönster som öppnas inåt behöver du även få upp fönstret. Berätta hur mycket plats det finns ovanför diskbänken och om du vill ha en utdragbar pip. Då kan vi också kontrollera att slangen kan röra sig fritt bakom sopkärlen.</p>
+          <p>Skicka gärna en bild på diskhon och en på kopplingarna i skåpet. Om diskmaskinen stängs av med ett reglage på den gamla blandaren är det bra att få med det på bilden. Vi ger dig ett fast pris för arbetet och <a href="/garanti#installation">10 års garanti på installation</a>.</p>
 
           <h3 style="color:var(--nt-navy);font-weight:700;margin-bottom:18px;">Byta blandare själv eller anlita en VVS-montör?</h3>
           <p class="mb-25" style="color:var(--nt-gray);line-height:1.85;font-size:1.02rem;">Det går ofta bra att byta blandare själv när avstängningsventilerna fungerar och anslutningarna är i gott skick. Det som brukar krångla är ventiler som inte stänger, kopplingar som fastnat av kalk och anslutningar som sitter bakom diskbänken eller inne i väggen — och ett litet misstag kan ge ett läckage som syns först långt senare. Bor du i bostadsrätt har många föreningar dessutom egna regler för arbete på vatteninstallationer, så kolla med föreningen först.</p>

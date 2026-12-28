@@ -1,0 +1,44 @@
+---
+import { asset } from '../lib/asset';
+
+interface Props { placement: 'home' | 'service' | 'footer' }
+const { placement } = Astro.props;
+const seal = asset('/assets/img/brand/installationsgaranti.svg');
+---
+<a class:list={['installation-seal', placement]} href="/garanti#installation">
+  <img src={placement === 'footer' ? seal + '#outline' : seal} width="132" height="132"
+    loading={placement === 'footer' ? 'lazy' : 'eager'} alt="PRM Montage – 10 års garanti på installation">
+</a>
+
+<style>
+  .installation-seal {
+    display: block;
+    border-radius: 50%;
+    filter: drop-shadow(0 2px 4px rgb(13 58 28 / .12));
+    transition: none;
+  }
+  .installation-seal img { display: block; width: 100%; height: auto; }
+  .installation-seal:focus-visible { outline: 3px solid var(--nt-navy); outline-offset: 3px; }
+  .home { flex: 0 0 clamp(100px, 29vw, 132px); }
+  @media (min-width: 992px) {
+    /* Utgå från bildgalleriets överkant, oavsett hur rubriken radbryts. */
+    .home {
+      position: absolute;
+      z-index: 1;
+      top: calc(100% + var(--gallery-gap) + 16px);
+      right: 16px;
+      width: clamp(116px, 11vw, 132px);
+    }
+  }
+  .service {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: clamp(92px, 24vw, 112px);
+  }
+  @media (min-width: 768px) {
+    .service { top: 16px; right: 16px; }
+  }
+  .footer { flex: 0 0 clamp(90px, 24vw, 100px); filter: none; }
+  .footer:focus-visible { outline-color: white; }
+</style>

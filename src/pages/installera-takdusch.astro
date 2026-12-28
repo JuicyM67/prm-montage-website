@@ -1,0 +1,89 @@
+---
+import SmallJobPage from '../components/SmallJobPage.astro';
+import type { JobPageProps } from '../components/small-job-types';
+
+const page: JobPageProps = {
+  slug: 'installera-takdusch',
+  title: 'Installera takdusch i Stockholm till fast pris | PRM Montage',
+  description: 'Vill du byta till takdusch i Stockholm? Vi kontrollerar takhöjd och anslutningar, monterar duschen och provar flödet. Skicka en bild för kostnadsfri offert.',
+  heroImage: 'assets/img/projekt/badrum-05.webp',
+  heroPosition: 'center 30%',
+  showInstallationSeal: true,
+  heroAlt: 'Duschstång och handdusch i mässing mot marmormönstrat kakel',
+  crumbs: [{ name: 'VVS & Badrum', href: '/vvs-badrum' }],
+  h1: 'Installera takdusch i Stockholm',
+  lead: 'Vi monterar din takdusch med ny eller befintlig blandare. Skicka en bild på duschplatsen så får du en kostnadsfri offert.',
+  h2: 'Från handdusch till takdusch',
+  intro: [
+    'Vill du ha en bred duschstråle uppifrån och samtidigt kunna lyfta av handduschen? En takdusch med omkastare låter dig växla mellan de två. På många modeller sitter duschhuvudet på en arm från duschstången, så det behövs ingen vattenledning i taket.',
+    'PRM Montage installerar takduschar i Stockholm med omnejd. Vi jämför måtten på den nya duschen med utrymmet ovanför blandaren och ser hur den kan anslutas. Du får ett fast pris innan vi börjar och <a href="/garanti#installation">10 års garanti på installation</a>.',
+  ],
+  checklistTitle: 'Så installerar vi din takdusch',
+  checklist: [
+    'Vi går igenom var duschhuvudet ska hamna och hur högt det kan sitta.',
+    'Vi tar ner den gamla duschstången och byter blandaren om det ingår i offerten.',
+    'Vi passar in väggfästet och monterar duschstång, arm och taksil.',
+    'Vi ansluter handduschen och kontrollerar att slangen löper fritt.',
+    'Vi provar båda duschlägena och kontrollerar temperatur, flöde och täthet.',
+  ],
+  sections: [
+    {
+      h: 'Får takduschen plats under taket?',
+      paras: [
+        'Mät från mitten av blandaren upp till taket. Sitter en hylla, ett snedtak eller ett ventilationsdon i vägen? Ta med det på bilden. Två badrum med samma takhöjd kan ha helt olika mycket plats ovanför blandaren.',
+        'Armens längd spelar också roll. I ett litet duschhörn vill du kunna stå mitt under strålen utan att slå i blandaren. Har du en vikbar <a href="/montera-duschvagg">duschvägg</a> behöver dörren kunna röra sig förbi stången.',
+      ],
+    },
+    {
+      h: 'Behålla blandaren eller köpa ett komplett takduschset?',
+      paras: [
+        'Om du trivs med din termostatblandare kan vi undersöka om det finns en takdusch som passar dess utlopp. Skicka gärna en närbild som visar var slangen sitter och vilket fabrikat blandaren har.',
+        'I ett komplett takduschset ingår även blandaren. Då jämför vi avståndet mellan vattenanslutningarna på väggen med den nya modellen. Behöver vi <a href="/byta-blandare">byta blandare</a> eller anpassa anslutningarna tar vi med det i offerten.',
+      ],
+    },
+    {
+      h: 'Underlag för ett fast pris',
+      list: [
+        'En bild på hela duschplatsen, från blandare till tak.',
+        'En närbild på blandaren och vattenanslutningarna.',
+        'Måttet upp till taket och en länk till takduschen du funderar på.',
+      ],
+    },
+  ],
+  faqTitle: 'Vanliga frågor om takduschar',
+  faqs: [
+    {
+      q: 'Vad kostar det att installera en takdusch?',
+      a: 'Priset beror främst på om du kan behålla blandaren, om väggfästet passar och vad som behöver demonteras. Bifoga bilder och modellnamn i offertförfrågan så bedömer vi arbetet.',
+    },
+    {
+      q: 'Kan ni montera en takdusch som jag har köpt själv?',
+      a: 'Ja. Skicka gärna produktlänken eller en bild på modellbeteckningen så kan vi se vilka delar som följer med och vad som kan behöva kompletteras.',
+    },
+    {
+      q: 'Fungerar en stor taksil om strålen är svag i dag?',
+      a: 'Det beror på hur mycket vatten som kommer fram till duschen och vilket flöde modellen behöver. Berätta om strålen redan känns svag så går vi igenom förutsättningarna innan du väljer storlek.',
+    },
+    {
+      q: 'Vad är skillnaden mellan en takdusch och ett vanligt duschset?',
+      a: 'En takdusch har en fast sil ovanför huvudet. Vill du bara ha en handdusch som går att flytta upp och ner på en stång kan vi i stället <a href="/montera-duschset">montera ett duschset</a>.',
+    },
+    {
+      q: 'Kan ni installera en infälld takdusch?',
+      a: 'En infälld lösning kräver att vi först bedömer hur vattenledningarna kan dras i vägg eller tak. Beskriv gärna dina planer för <a href="/vvs-badrum">badrumsrenoveringen</a> och bifoga en ritning om du har en.',
+    },
+  ],
+  serviceType: 'Installation och byte av takdusch',
+  serviceName: 'Installera takdusch i Stockholm',
+  defaultService: 'VVS & Badrum',
+  ctaHeading: 'Vill du byta till takdusch?',
+  relatedTitle: 'Fler installationer i badrummet',
+  related: [
+    { href: '/montera-duschset', label: 'Montera duschset' },
+    { href: '/byta-blandare', label: 'Byta blandare' },
+    { href: '/montera-duschvagg', label: 'Montera duschvägg' },
+    { href: '/byta-handfat-kommod', label: 'Byta kommod och handfat' },
+  ],
+};
+---
+<SmallJobPage {...page} />

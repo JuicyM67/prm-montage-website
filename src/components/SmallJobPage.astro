@@ -9,6 +9,7 @@ import ReviewStrip from './ReviewStrip.astro';
 import FinalCta from './FinalCta.astro';
 import SectionHeader from './landing/SectionHeader.astro';
 import StickyOfferCard from './StickyOfferCard.astro';
+import InstallationSeal from './InstallationSeal.astro';
 
 import type { JobPageProps } from './small-job-types';
 
@@ -84,7 +85,12 @@ const reviewOffset = [...p.slug].reduce((a, c) => a + c.charCodeAt(0), 0) % 13;
     </div>
   </section>
 
-  <div class="cv-pageshot-wrap"><div class="cv-container cv-pageshot"><img src={p.heroImage} width="1400" height="560" alt={p.heroAlt} fetchpriority="high"></div></div>
+  <div class="cv-pageshot-wrap">
+    <div class="cv-container cv-pageshot">
+      <img src={p.heroImage} width="1400" height="560" alt={p.heroAlt} style={{ objectPosition: p.heroPosition }} fetchpriority="high">
+      {p.showInstallationSeal && <InstallationSeal placement="service" />}
+    </div>
+  </div>
 
   <ProofBar />
 
